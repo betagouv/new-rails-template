@@ -41,4 +41,4 @@ jobs:
     - name: Start a test app
       run: rails new foobar --minimal -f -m ./template.rb
     - name: Test the page
-      run: cd foobar && bundle exec cucumber --publish-quiet
+      run: cd foobar && bundle exec cucumber
