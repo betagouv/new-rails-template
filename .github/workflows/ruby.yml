@@ -22,7 +22,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu, macos]
-        ruby-version: ['3.4', '4.0']
+        ruby-version: ['3.4', '4.0', '4.1']
         rails-version: ['7.1', '8']
 
     steps:
@@ -41,4 +41,4 @@ jobs:
     - name: Start a test app
       run: rails new foobar --minimal -f -m ./template.rb
     - name: Test the page
-      run: cd foobar && bundle exec cucumber --publish-quiet
+      run: cd foobar && bundle exec cucumber
