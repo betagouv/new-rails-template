@@ -34,6 +34,14 @@ insert_into_file 'Gemfile', "\n\nruby file: \".ruby-version\"", after: 'source "
 
 run 'bundle install'
 
+# dsfr-assets refuses to boot until the DSFR terms of use are accepted:
+# https://github.com/GouvernementFR/dsfr/blob/main/doc/legal/cgu.md
+initializer 'dsfr.rb', <<~RB
+  # frozen_string_literal: true
+
+  Dsfr::Assets.accepted_license_version = "1.0.1"
+RB
+
 generate 'rspec:install'
 generate 'cucumber:install'
 
